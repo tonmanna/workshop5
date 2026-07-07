@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Charts Workshop | Master Data Visualization</title>
+    <meta name="description" content="A premium interactive dashboard showcasing Line, Pie, and Histogram charts. Built for workshop learning with dynamic mock data and modern aesthetics.">
+    <!-- Google Fonts: Outfit & Inter for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for clean iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="bar-chart-3"></i>
+                </div>
+                <div>
+                    <h2>Chartify</h2>
+                    <p>Workshop Hub</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Workshop Controls</div>
+                <div class="control-group">
+                    <label for="data-scale">Data Range Scale</label>
+                    <div class="range-container">
+                        <input type="range" id="data-scale" min="0.5" max="2.0" step="0.1" value="1.0" class="custom-range">
+                        <span id="scale-value" class="badge">1.0x</span>
+                    </div>
+                    <span class="help-text">Multiplier for overall mock values.</span>
+                </div>
+
+                <div class="control-group">
+                    <button id="btn-regenerate" class="btn btn-primary">
+                        <i data-lucide="refresh-cw"></i>
+                        <span>Regenerate Data</span>
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <button id="btn-theme-toggle" class="btn btn-secondary">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                        <span id="theme-text">Light Mode</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="nav-section-title">Quick Learning Tips</div>
+                <ul class="learning-tips">
+                    <li><i data-lucide="check-circle-2"></i> Use gradients for Line charts</li>
+                    <li><i data-lucide="check-circle-2"></i> Set barPercentage to 1.0 for Histograms</li>
+                    <li><i data-lucide="check-circle-2"></i> Use contrasting colors for Pie slices</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-titles">
+                    <h1>Data Visualization Masterclass</h1>
+                    <p>Learn how to build beautiful, responsive Line, Pie, and Histogram charts with custom styling.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="status-indicator">
+                        <span class="dot live"></span>
+                        <span>Live Workshop Mode</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chart Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Line Chart Card -->
+                <div class="chart-card card-full">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon gradient-blue">
+                                <i data-lucide="trending-up"></i>
+                            </div>
+                            <div>
+                                <h3>Company Revenue Trends</h3>
+                                <p>Monthly performance overview showing growth trajectory</p>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <span class="badge badge-indigo">Interactive Legend</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pie Chart Card -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon gradient-purple">
+                                <i data-lucide="pie-chart"></i>
+                            </div>
+                            <div>
+                                <h3>Traffic Sources</h3>
+                                <p>Where your customers are discovering your website</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body flex-center">
+                        <div class="chart-container pie-container">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Histogram Chart Card -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="card-icon gradient-amber">
+                                <i data-lucide="align-horizontal-distribute-center"></i>
+                            </div>
+                            <div>
+                                <h3>Customer Age Distribution</h3>
+                                <p>Frequency distribution of customer demographics (Histogram)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="histogramChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
